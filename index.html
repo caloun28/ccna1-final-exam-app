@@ -1,0 +1,1484 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CCNA 1 v7.0 – ITN Final Exam Practice</title>
+<style>
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-hover: #f8fafc;
+  --primary: #0f172a;
+  --accent: #0284c7;
+  --accent-hover: #0369a1;
+  --accent-soft: #e0f2fe;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --good-bg: #ecfdf5;
+  --good-border: #10b981;
+  --good-text: #065f46;
+  --bad-bg: #fef2f2;
+  --bad-border: #ef4444;
+  --bad-text: #991b1b;
+  --warn-bg: #fffbeb;
+  --warn-border: #f59e0b;
+  --warn-text: #92400e;
+  --radius: 12px;
+  --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15.5px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+}
+.brand span.badge {
+  background: rgba(2, 132, 199, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+#timer {
+  font: 700 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 8px;
+  letter-spacing: 0.04em;
+}
+#timer:empty { display: none; }
+#timer.low {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s ease;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media(max-width: 680px) {
+  .hero-grid { grid-template-columns: 1fr; }
+}
+h1 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  color: var(--primary);
+  letter-spacing: -0.02em;
+}
+p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+button, select, input[type=text] {
+  font: inherit;
+}
+button {
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+button:hover:not(:disabled) {
+  background: var(--surface-hover);
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+button.pri {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(2, 132, 199, 0.25);
+}
+button.pri:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+button.danger {
+  border-color: #fecaca;
+  color: var(--bad-text);
+  background: #fff;
+}
+button.danger:hover:not(:disabled) {
+  background: var(--bad-bg);
+  border-color: #f87171;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.sp {
+  justify-content: space-between;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+  gap: 6px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  padding: 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.grid button {
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  border-color: var(--border);
+  color: var(--muted);
+}
+.grid button.done {
+  background: var(--accent-soft);
+  border-color: #bae6fd;
+  color: var(--accent-hover);
+}
+.grid button.flag {
+  border-bottom: 3px solid var(--warn-border);
+}
+.grid button.cur {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+  color: var(--primary);
+  font-weight: 700;
+}
+.num {
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.qt {
+  white-space: pre-line;
+  font-weight: 600;
+  font-size: 16.5px;
+  color: var(--primary);
+  margin: 8px 0 18px;
+  line-height: 1.55;
+}
+.note {
+  background: var(--warn-bg);
+  border-left: 4px solid var(--warn-border);
+  color: var(--warn-text);
+  padding: 10px 14px;
+  border-radius: 0 8px 8px 0;
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+label.opt {
+  display: flex;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  align-items: flex-start;
+  transition: all 0.15s ease;
+  background: var(--surface);
+}
+label.opt:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+label.opt:has(input:checked) {
+  border-color: var(--accent);
+  background: #f0f9ff;
+}
+label.opt input {
+  margin-top: 4px;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.opt.good, .m.good {
+  background: var(--good-bg) !important;
+  border-color: var(--good-border) !important;
+  color: var(--good-text);
+}
+.opt.bad, .m.bad {
+  background: var(--bad-bg) !important;
+  border-color: var(--bad-border) !important;
+  color: var(--bad-text);
+}
+.tag {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  padding-left: 8px;
+}
+.m {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-bottom: 8px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+}
+.m span {
+  flex: 1 1 300px;
+  font-weight: 500;
+}
+.m select {
+  max-width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: #fff;
+  color: var(--text);
+  font-size: 14px;
+}
+.ab {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 4px solid;
+  font-size: 14px;
+}
+.ab ul {
+  margin: 6px 0 0;
+  padding-left: 20px;
+}
+.ab p {
+  margin: 4px 0 0;
+  color: inherit;
+}
+.yours {
+  background: var(--bad-bg);
+  border-color: var(--bad-border);
+  color: var(--bad-text);
+}
+.right {
+  background: var(--good-bg);
+  border-color: var(--good-border);
+  color: var(--good-text);
+}
+.exp {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-size: 13.5px;
+  color: #334155;
+}
+.exp::before {
+  content: "Explanation: ";
+  font-weight: 700;
+  color: var(--primary);
+}
+.big {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+.pass { color: #059669; }
+.fail { color: #dc2626; }
+input[type=text] {
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  min-width: 240px;
+  font-size: 14px;
+  outline: none;
+}
+input[type=text]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+.chk-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+}
+.chk-label input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+.stats-pill {
+  display: inline-block;
+  background: #f1f5f9;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+@media(max-width: 560px) {
+  main { padding: 12px 10px 36px; }
+  .card { padding: 16px; }
+  header { padding: 12px 14px; }
+  input[type=text] { width: 100%; min-width: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">CCNA 1 v7.0 <span class="badge">ITN Final Practice</span></div>
+  <span id="timer"></span>
+</header>
+<main id="app"></main>
+<script type="text/plain" id="bank">
+Q|1||Which two traffic types use the Real-Time Transport Protocol (RTP)? (Choose two.)
++video
++voice
+-web
+-file transfer
+-peer to peer
+=RTP carries delay-sensitive audio and video, usually over UDP.
+Q|2||Which wireless technology has low-power and data rate requirements making it popular in home automation applications?
++ZigBee
+-LoRaWAN
+-5G
+-Wi-Fi
+=ZigBee (IEEE 802.15.4) is made for low-power, low-data-rate personal area networks.
+Q|3||Which layer of the TCP/IP model provides a route to forward messages through an internetwork?
++internet
+-application
+-network access
+-transport
+=The internet layer (OSI network layer) addresses and routes packets.
+Q|4||Which type of server relies on record types such as A, NS, AAAA, and MX in order to provide services?
++DNS
+-email
+-file
+-web
+=A = IPv4, AAAA = IPv6, NS = name server, MX = mail exchange.
+Q|5||What are proprietary protocols?
++protocols developed by organizations who have control over their definition and operation
+-protocols developed by private organizations to operate on any vendor hardware
+-protocols that can be freely used by any organization or vendor
+-a collection of protocols known as the TCP/IP protocol suite
+=One company or vendor controls a proprietary protocol.
+Q|6||What service is provided by DNS?
++Resolves domain names, such as cisco.com, into IP addresses.
+-A basic set of rules for exchanging text, graphic images, sound, video, and other multimedia files on the web.
+-Allows for data transfers between a client and a file server.
+-Uses encryption to secure the exchange of text, graphic images, sound, and video on the web.
+Q|7||A client packet is received by a server. The packet has a destination port number of 110. What service is the client requesting?
++POP3
+-DNS
+-DHCP
+-SMTP
+=POP3 = 110, SMTP = 25, IMAP = 143.
+Q|8||What command can be used on a Windows PC to see the IP configuration of that computer?
++ipconfig
+-show ip interface brief
+-ping
+-show interfaces
+=show commands belong to Cisco IOS; Windows uses ipconfig.
+Q|9||A wired laser printer is attached to a home computer. That printer has been shared so that other computers on the home network can also use the printer. What networking model is in use?
++peer-to-peer (P2P)
+-client-based
+-master-slave
+-point-to-point
+=Devices share resources without a dedicated server.
+Q|10||What characteristic describes a virus?
++malicious software or code running on an end device
+-a network device that filters access and traffic coming into a network
+-the use of stolen credentials to access private data
+-an attack that slows or crashes a device or network service
+Q|11||Three bank employees are using the corporate network. The first employee uses a web browser to view a company web page in order to read some announcements. The second employee accesses the corporate database to perform some financial transactions. The third employee participates in an important live audio conference with other corporate managers in branch offices. If QoS is implemented on this network, what will be the priorities from highest to lowest of the different data types?
++audio conference, financial transactions, web page
+-financial transactions, web page, audio conference
+-financial transactions, audio conference, web page
+-audio conference, web page, financial transactions
+=Voice first, then transactions, then web.
+Q|12||Match the description to the IPv6 addressing component.
+>This network portion of the address is assigned by the provider.::global routing prefix
+>This part of the address is used by an organization to identify subnets.::subnet ID
+>This part of the address is the equivalent to the host portion of an IPv4 address.::interface ID
+Q|13||If Host1 were to transfer a file to the server, what layers of the TCP/IP model would be used?
++application, transport, internet, and network access layers
+-only application and Internet layers
+-only Internet and network access layers
+-only application, Internet, and network access layers
+-only application, transport, network, data link, and physical layers
+-application, session, transport, network, data link, and physical layers
+=A file transfer passes through all four TCP/IP layers.
+Q|14||Match the characteristic to the forwarding method.
+>low latency::Cut-through
+>may forward runt frames::Cut-through
+>begins forwarding when the destination address is received::Cut-through
+>always stores the entire frame::Store-and-forward
+>checks the CRC before forwarding::Store-and-forward
+>checks the frame length before forwarding::Store-and-forward
+Q|15||The IP address of which device interface should be used as the default gateway setting of host H1?
+!Exhibit missing: H1 is on the LAN connected to router R1.
++R1: G0/0
+-R1: S0/0/0
+-R2: S0/0/1
+-R2: S0/0/0
+=The gateway is the router interface on the host's own LAN.
+Q|16||What service is provided by Internet Messenger?
++An application that allows real-time chatting among remote users.
+-Allows remote access to network devices and servers.
+-Resolves domain names, such as cisco.com, into IP addresses.
+-Uses encryption to provide secure remote access to network devices and servers.
+Q|17|S|Match the network with the correct IP address and prefix that will satisfy the usable host addressing requirements for each network.
+!Exhibit missing: the host requirements of networks A-D were in the picture.
+>Network A::192.168.0.128 /25
+>Network B::192.168.0.0 /26
+>Network C::192.168.0.96 /27
+>Network D::192.168.0.80 /30
+Q|18||Which protocol was responsible for building the table that is shown?
+!Exhibit missing: it shows the output of the arp -a command on a Windows PC.
++ARP
+-DHCP
+-DNS
+-ICMP
+Q|19||A network administrator notices that some newly installed Ethernet cabling is carrying corrupt and distorted data signals. The new cabling was installed in the ceiling close to fluorescent lights and electrical equipment. Which two factors may interfere with the copper cabling and result in signal distortion and data corruption? (Choose two.)
++EMI
++RFI
+-crosstalk
+-extended length of cabling
+-signal attenuation
+=Lights and motors cause electromagnetic and radio frequency interference.
+Q|20||A host is trying to send a packet to a device on a remote LAN segment, but there are currently no mappings in its ARP cache. How will the device obtain a destination MAC address?
++It will send an ARP request for the MAC address of the default gateway.
+-It will send the frame and use its own MAC address as the destination.
+-It will send an ARP request for the MAC address of the destination device.
+-It will send the frame with a broadcast MAC address.
+-It will send a request to the DNS server for the destination MAC address.
+=Remote traffic goes to the gateway, so the gateway MAC is needed.
+Q|22||A client packet is received by a server. The packet has a destination port number of 53. What service is the client requesting?
++DNS
+-NetBIOS (NetBT)
+-POP3
+-IMAP
+Q|23||A network administrator is adding a new LAN to a branch office. The new LAN must support 25 connected devices. What is the smallest network mask that the network administrator can use for the new network?
++255.255.255.224
+-255.255.255.128
+-255.255.255.192
+-255.255.255.240
+=/27 gives 30 usable hosts; /28 only 14.
+Q|24||What characteristic describes a Trojan horse?
++malicious software or code running on an end device
+-an attack that slows or crashes a device or network service
+-the use of stolen credentials to access private data
+-a network device that filters access and traffic coming into a network
+Q|25||What service is provided by HTTPS?
++Uses encryption to secure the exchange of text, graphic images, sound, and video on the web.
+-Uses encryption to provide secure remote access to network devices and servers.
+-Resolves domain names, such as cisco.com, into IP addresses.
+-Allows remote access to network devices and servers.
+Q|26||A technician with a PC is using multiple applications while connected to the Internet. How is the PC able to keep track of the data flow between multiple application sessions and have each application receive the correct packet flows?
++The data flow is being tracked based on the source port number that is used by each application.
+-The data flow is being tracked based on the destination MAC address of the technician PC.
+-The data flow is being tracked based on the source IP address that is used by the PC of the technician.
+-The data flow is being tracked based on the destination IP address that is used by the PC of the technician.
+Q|27||A network administrator is adding a new LAN to a branch office. The new LAN must support 61 connected devices. What is the smallest network mask that the network administrator can use for the new network?
++255.255.255.192
+-255.255.255.240
+-255.255.255.224
+-255.255.255.128
+=/26 gives 62 usable hosts.
+Q|28|S|Match the network with the correct IP address and prefix that will satisfy the usable host addressing requirements for each network.
+!Exhibit missing: the host requirements of networks A-D were in the picture.
+>Network A::192.168.0.0 /25
+>Network B::192.168.0.128 /26
+>Network C::192.168.0.192 /27
+>Network D::192.168.0.224 /30
+Q|29||What characteristic describes a DoS attack?
++an attack that slows or crashes a device or network service
+-the use of stolen credentials to access private data
+-a network device that filters access and traffic coming into a network
+-software that is installed on a user device and collects information about the user
+Q|30||Match the application protocols to the correct transport protocols.
+>FTP::TCP
+>HTTP::TCP
+>SMTP::TCP
+>DHCP::UDP
+>TFTP::UDP
+Q|31||What service is provided by SMTP?
++Allows clients to send email to a mail server and the servers to send email to other servers.
+-Allows remote access to network devices and servers.
+-Uses encryption to provide secure remote access to network devices and servers.
+-An application that allows real-time chatting among remote users.
+Q|32||Which scenario describes a function provided by the transport layer?
++A student has two web browser windows open in order to access two web sites. The transport layer ensures the correct web page is delivered to the correct browser window.
+-A student is using a classroom VoIP phone to call home. The unique identifier burned into the phone is a transport layer address used to contact another network device on the same network.
+-A student is playing a short web-based movie with sound. The movie and sound are encoded within the transport layer header.
+-A corporate worker is accessing a web server located on a corporate network. The transport layer formats the screen so the web page appears properly no matter what device is being used to view the web site.
+=Port numbers identify the application and window.
+Q|33|S|Host B on subnet Teachers transmits a packet to host D on subnet Students. Which Layer 2 and Layer 3 addresses are contained in the PDUs that are transmitted from host B to the router?
+!Exhibit missing: the MAC and IP addresses were in the picture.
++L2 dst 00-00-0c-94-36-ab, L2 src 00-00-0c-94-36-bb, L3 dst 172.16.20.200, L3 src 172.16.10.200
+-L2 dst 00-00-0c-94-36-dd, L2 src 00-00-0c-94-36-bb, L3 dst 172.16.20.200, L3 src 172.16.10.200
+-L2 dst 00-00-0c-94-36-cd, L2 src 00-00-0c-94-36-bb, L3 dst 172.16.20.99, L3 src 172.16.10.200
+-L2 dst 00-00-0c-94-36-ab, L2 src 00-00-0c-94-36-bb, L3 dst 172.16.20.200, L3 src 172.16.100.200
+=L2 destination is the router; L3 addresses are the two end hosts.
+Q|34||What does the term "attenuation" mean in data communication?
++loss of signal strength as distance increases
+-strengthening of a signal by a networking device
+-leakage of signals from one cable pair to another
+-time for a signal to reach its destination
+Q|35||An administrator is trying to configure the switch but receives an error message. What is the problem?
+!Exhibit missing: it shows "configure terminal" being rejected at the Switch> prompt.
++The administrator must first enter privileged EXEC mode before issuing the command.
+-The entire command, configure terminal, must be used.
+-The administrator is already in global configuration mode.
+-The administrator must connect via the console port to access global configuration mode.
+=The > prompt is user EXEC mode; type enable first.
+Q|36||Which two protocols operate at the top layer of the TCP/IP protocol suite? (Choose two.)
++DNS
++POP
+-TCP
+-IP
+-UDP
+-Ethernet
+Q|37||A company has a file server that shares a folder named Public. The network security policy specifies that the Public folder is assigned Read-Only rights to anyone who can log into the server while the Edit rights are assigned only to the network admin group. Which component is addressed in the AAA network service framework?
++authorization
+-automation
+-accounting
+-authentication
+=Authorization decides what a logged-in user may do.
+Q|38||What three requirements are defined by the protocols used in network communications to allow message transmission across a network? (Choose three.)
++message size
++message encoding
++delivery options
+-connector specifications
+-media selection
+-end-device installation
+Q|39||What are two characteristics of IP? (Choose two.)
++does not require a dedicated end-to-end connection
++operates independently of the network media
+-retransmits packets if errors occur
+-re-assembles out of order packets into the correct order at the receiver end
+-guarantees delivery of packets
+=IP is connectionless, best effort and media independent.
+Q|40||An employee of a large corporation remotely logs into the company using the appropriate username and password. The employee is attending an important video conference with a customer concerning a large sale. It is important for the video quality to be excellent during the meeting. The employee is unaware that after a successful login, the connection to the company ISP failed. The secondary connection, however, activated within seconds. The disruption was not noticed by the employee or other employees. What three network characteristics are described in this scenario? (Choose three.)
++security
++quality of service
++fault tolerance
+-scalability
+-powerline networking
+-integrity
+=Login = security, video quality = QoS, backup link = fault tolerance.
+Q|41||What are two common causes of signal degradation when using UTP cabling? (Choose two.)
++improper termination
++low-quality cable or connectors
+-low-quality shielding in cable
+-installing cables in conduit
+-loss of light over long distances
+=UTP is unshielded and carries no light.
+Q|42||Which subnet would include the address 192.168.1.96 as a usable host address?
++192.168.1.64/26
+-192.168.1.32/27
+-192.168.1.32/28
+-192.168.1.64/29
+=/26 at .64 covers hosts .65-.126.
+Q|43|S|On the basis of the output, which two statements about network connectivity are correct? (Choose two.)
+!Exhibit missing: it shows ping/tracert output towards 192.168.100.1.
++There are 4 hops between this device and the device at 192.168.100.1.
++There is connectivity between this device and the device at 192.168.100.1.
+-This host does not have a default gateway configured.
+-The connectivity between these two hosts allows for videoconferencing calls.
+-The average transmission time between the two hosts is 2 milliseconds.
+Q|44||Which two statements describe how to assess traffic flow patterns and network traffic types using a protocol analyzer? (Choose two.)
++Capture traffic during peak utilization times to get a good representation of the different traffic types.
++Perform the capture on different network segments.
+-Capture traffic on the weekends when most employees are off work.
+-Only capture traffic in the areas of the network that receive most of the traffic such as the data center.
+-Only capture WAN traffic because traffic to the web is responsible for the largest amount of traffic on a network.
+Q|45||What is the consequence of configuring a router with the ipv6 unicast-routing global configuration command?
++The IPv6 enabled router interfaces begin sending ICMPv6 Router Advertisement messages.
+-All router interfaces will be automatically activated.
+-Each router interface will generate an IPv6 link-local address.
+-It statically creates a global unicast address on this router.
+Q|46||Which three layers of the OSI model map to the application layer of the TCP/IP model? (Choose three.)
++application
++presentation
++session
+-network
+-data link
+-transport
+Q|47||If PC1 is sending a packet to PC2 and routing has been configured between the two routers, what will R1 do with the Ethernet frame header attached by PC1?
+!Exhibit missing: PC1 is on R1's Ethernet LAN (G0/0); R1 reaches the other router over serial link S0/0/0.
++remove the Ethernet header and configure a new Layer 2 header before sending it out S0/0/0
+-nothing, because the router has a route to the destination network
+-open the header and use it to determine whether the data is to be sent out S0/0/0
+-open the header and replace the destination MAC address with a new one
+Q|48||What will happen if the default gateway address is incorrectly configured on a host?
++The host cannot communicate with hosts in other networks.
+-The host cannot communicate with other hosts in the local network.
+-A ping from the host to 127.0.0.1 would not be successful.
+-The host will have to use ARP to determine the correct address of the default gateway.
+-The switch will not forward packets initiated by the host.
+Q|49||What are two features of ARP? (Choose two.)
++If a host is ready to send a packet to a local destination device and it has the IP address but not the MAC address of the destination, it generates an ARP broadcast.
++If a device receiving an ARP request has the destination IPv4 address, it responds with an ARP reply.
+-When a host is encapsulating a packet into a frame, it refers to the MAC address table to determine the mapping of IP addresses to MAC addresses.
+-An ARP request is sent to all devices on the Ethernet LAN and contains the IP address of the destination host and its multicast MAC address.
+-If no device responds to the ARP request, then the originating node will broadcast the data packet to all devices on the network segment.
+Q|50||A network administrator is adding a new LAN to a branch office. The new LAN must support 90 connected devices. What is the smallest network mask that the network administrator can use for the new network?
++255.255.255.128
+-255.255.255.240
+-255.255.255.248
+-255.255.255.224
+=/25 gives 126 usable hosts.
+Q|51||What are two ICMPv6 messages that are not present in ICMP for IPv4? (Choose two.)
++Neighbor Solicitation
++Router Advertisement
+-Destination Unreachable
+-Host Confirmation
+-Time Exceeded
+-Route Redirection
+Q|52||A client packet is received by a server. The packet has a destination port number of 80. What service is the client requesting?
++HTTP
+-DHCP
+-SMTP
+-DNS
+Q|53||What is an advantage for small organizations of adopting IMAP instead of POP?
++Messages are kept in the mail servers until they are manually deleted from the email client.
+-POP only allows the client to store messages in a centralized way, while IMAP allows distributed storage.
+-When the user connects to a POP server, copies of the messages are kept in the mail server for a short time, but IMAP keeps them for a long time.
+-IMAP sends and retrieves email, but POP only retrieves email.
+Q|54||A technician can ping the IP address of the web server of a remote company but cannot successfully ping the URL address of the same web server. Which software utility can the technician use to diagnose the problem?
++nslookup
+-tracert
+-ipconfig
+-netstat
+=IP works but the name does not, so test DNS.
+Q|55||Which two functions are performed at the LLC sublayer of the OSI Data Link Layer to facilitate Ethernet communication? (Choose two.)
++enables IPv4 and IPv6 to utilize the same physical medium
++places information in the Ethernet frame that identifies which network layer protocol is being encapsulated by the frame
+-implements CSMA/CD over legacy shared half-duplex media
+-integrates Layer 2 flows between 10 Gigabit Ethernet over fiber and 1 Gigabit Ethernet over copper
+-implements a process to delimit fields within an Ethernet 2 frame
+=LLC talks to the upper layers; framing and media access are MAC.
+Q|56||The global configuration command ip default-gateway 172.16.100.1 is applied to a switch. What is the effect of this command?
++The switch can be remotely managed from a host on another network.
+-The switch can communicate with other hosts on the 172.16.100.0 network.
+-The switch is limited to sending and receiving frames to and from the gateway 172.16.100.1.
+-The switch will have a management interface with the address 172.16.100.1.
+Q|57||What happens when the transport input ssh command is entered on the switch vty lines?
++Communication between the switch and remote users is encrypted.
+-The SSH client on the switch is enabled.
+-The switch requires a username/password combination for remote access.
+-The switch requires remote connections via a proprietary client software.
+Q|58||Match the type of threat with the cause.
+>voltage spikes, brownouts, unconditioned power (noise), and total power loss::electrical threats
+>physical damage to servers, routers, switches, cabling plant, and workstations::hardware threats
+>temperature extremes or humidity extremes::environmental threats
+>poor handling of key electrical components (ESD), lack of spare parts, poor cabling and labeling::maintenance threats
+Q|59||A disgruntled employee is using some free wireless networking tools to determine information about the enterprise wireless networks. This person is planning on using this information to hack the wireless network. What type of attack is this?
++reconnaissance
+-DoS
+-access
+-Trojan horse
+Q|60||What service is provided by HTTP?
++A basic set of rules for exchanging text, graphic images, sound, video, and other multimedia files on the web.
+-Uses encryption to secure the exchange of text, graphic images, sound, and video on the web.
+-Allows for data transfers between a client and a file server.
+-An application that allows real-time chatting among remote users.
+Q|61||A client packet is received by a server. The packet has a destination port number of 67. What service is the client requesting?
++DHCP
+-FTP
+-Telnet
+-SSH
+=DHCP server = 67, client = 68.
+Q|62||What are two problems that can be caused by a large number of ARP request and reply messages? (Choose two.)
++The ARP request is sent as a broadcast, and will flood the entire subnet.
++All ARP request messages must be processed by all nodes on the local network.
+-Switches become overloaded because they concentrate all the traffic from the attached subnets.
+-The network may become overloaded because ARP reply messages have a very large payload due to the 48-bit MAC address and 32-bit IP address that they contain.
+-A large number of ARP request and reply messages may slow down the switching process, leading the switch to make many changes in its MAC table.
+Q|63||A group of Windows PCs in a new subnet has been added to an Ethernet network. When testing the connectivity, a technician finds that these PCs can access local network resources but not the Internet resources. To troubleshoot the problem, the technician wants to initially confirm the IP address and DNS configurations on the PCs, and also verify connectivity to the local router. Which three Windows CLI commands and utilities will provide the necessary information? (Choose three.)
++ping
++ipconfig
++nslookup
+-netsh interface ipv6 show neighbor
+-arp -a
+-tracert
+-telnet
+Q|64||During the process of forwarding traffic, what will the router do immediately after matching the destination IP address to a network on a directly connected routing table entry?
++switch the packet to the directly connected interface
+-analyze the destination IP address
+-look up the next-hop address for the packet
+-discard the traffic after consulting the route table
+Q|65||What characteristic describes antispyware?
++applications that protect end devices from becoming infected with malicious software
+-a network device that filters access and traffic coming into a network
+-software on a router that filters traffic based on IP addresses or applications
+-a tunneling protocol that provides remote users with secure access into the network of an organization
+Q|66||A network administrator needs to keep the user ID, password, and session contents private when establishing remote CLI connectivity with a switch to manage it. Which access method should be chosen?
++SSH
+-Telnet
+-AUX
+-Console
+Q|67||What are the two most effective ways to defend against malware? (Choose two.)
++Update the operating system and other application software.
++Install and update antivirus software.
+-Implement a VPN.
+-Implement network firewalls.
+-Implement RAID.
+-Implement strong passwords.
+Q|68||Which type of security threat would be responsible if a spreadsheet add-on disables the local software firewall?
++Trojan horse
+-brute-force attack
+-DoS
+-buffer overflow
+=Harmful code hidden inside legitimate-looking software.
+Q|69||Which frame field is created by a source node and used by a destination node to ensure that a transmitted data signal has not been altered by interference, distortion, or signal loss?
++frame check sequence field
+-User Datagram Protocol field
+-transport layer error check field
+-flow control field
+-error correction process field
+Q|70||A network administrator is adding a new LAN to a branch office. The new LAN must support 4 connected devices. What is the smallest network mask that the network administrator can use for the new network?
++255.255.255.248
+-255.255.255.0
+-255.255.255.128
+-255.255.255.192
+=/29 gives 6 usable hosts.
+Q|71||What service is provided by POP3?
++Retrieves email from the server by downloading the email to the local mail application of the client.
+-An application that allows real-time chatting among remote users.
+-Allows remote access to network devices and servers.
+-Uses encryption to provide secure remote access to network devices and servers.
+Q|72||What two security solutions are most likely to be used only in a corporate environment? (Choose two.)
++virtual private networks
++intrusion prevention systems
+-antispyware
+-strong passwords
+-antivirus software
+Q|73||What characteristic describes antivirus software?
++applications that protect end devices from becoming infected with malicious software
+-a network device that filters access and traffic coming into a network
+-a tunneling protocol that provides remote users with secure access into the network of an organization
+-software on a router that filters traffic based on IP addresses or applications
+Q|74||What mechanism is used by a router to prevent a received IPv4 packet from traveling endlessly on a network?
++It decrements the value of the TTL field by 1 and if the result is 0, it discards the packet and sends a Time Exceeded message to the source host.
+-It checks the value of the TTL field and if it is 0, it discards the packet and sends a Destination Unreachable message to the source host.
+-It checks the value of the TTL field and if it is 100, it discards the packet and sends a Destination Unreachable message to the source host.
+-It increments the value of the TTL field by 1 and if the result is 100, it discards the packet and sends a Parameter Problem message to the source host.
+Q|75||A client packet is received by a server. The packet has a destination port number of 69. What service is the client requesting?
++TFTP
+-DNS
+-DHCP
+-SMTP
+Q|76||An administrator defined a local user account with a secret password on router R1 for use with SSH. Which three additional steps are required to configure R1 to accept only encrypted SSH connections? (Choose three.)
++Configure the IP domain name on the router.
++Generate the SSH keys.
++Enable inbound vty SSH sessions.
+-Configure DNS on the router.
+-Generate two-way pre-shared keys.
+-Enable inbound vty Telnet sessions.
+Q|77||Which two functions are performed at the MAC sublayer of the OSI Data Link Layer to facilitate Ethernet communication? (Choose two.)
++implements trailer with frame check sequence for error detection
++implements a process to delimit fields within an Ethernet 2 frame
+-handles communication between upper layer networking software and Ethernet NIC hardware
+-places information in the Ethernet frame that identifies which network layer protocol is being encapsulated by the frame
+-adds Ethernet control information to network protocol data
+=The exam has several variants of this question. MAC = delimiting, MAC addressing, FCS, media access.
+Q|78||An IPv6 enabled device sends a data packet with the destination address of FF02::2. What is the target of this packet?
++all IPv6 configured routers on the local link
+-all IPv6 enabled devices on the local link
+-all IPv6 DHCP servers
+-all IPv6 enabled devices across the network
+=FF02::1 = all nodes, FF02::2 = all routers.
+Q|79||What are the three parts of an IPv6 global unicast address? (Choose three.)
++subnet ID
++global routing prefix
++interface ID
+-subnet mask
+-broadcast address
+Q|80||A network administrator is designing the layout of a new wireless network. Which three areas of concern should be accounted for when building a wireless network? (Choose three.)
++interference
++security
++coverage area
+-extensive cabling
+-mobility options
+-packet collision
+Q|81||A new network administrator has been asked to enter a banner message on a Cisco device. What is the fastest way a network administrator could test whether the banner is properly configured?
++Exit privileged EXEC mode and press Enter.
+-Enter CTRL-Z at the privileged mode prompt.
+-Exit global configuration mode.
+-Power cycle the device.
+-Reboot the device.
+Q|82||What method is used to manage contention-based access on a wireless network?
++CSMA/CA
+-token passing
+-priority ordering
+-CSMA/CD
+=Wireless avoids collisions (CA); wired Ethernet detects them (CD).
+Q|83||What is a function of the data link layer?
++provides for the exchange of frames over a common local media
+-provides the formatting of data
+-provides end-to-end delivery of data between hosts
+-provides delivery of data between two applications
+Q|84||What is the purpose of the TCP sliding window?
++to request that a source decrease the rate at which it transmits data
+-to ensure that segments arrive in order at the destination
+-to end communication when data transmission is complete
+-to inform a source to retransmit data from a specific point forward
+Q|85||What characteristic describes spyware?
++software that is installed on a user device and collects information about the user
+-a network device that filters access and traffic coming into a network
+-an attack that slows or crashes a device or network service
+-the use of stolen credentials to access private data
+Q|86||Which switching method drops frames that fail the FCS check?
++store-and-forward switching
+-borderless switching
+-ingress port buffering
+-cut-through switching
+Q|87||Which range of link-local addresses can be assigned to an IPv6-enabled interface?
++FE80::/10
+-FEC0::/10
+-FDEE::/7
+-FF00::/8
+Q|88||What service is provided by FTP?
++Allows for data transfers between a client and a file server.
+-A basic set of rules for exchanging text, graphic images, sound, video, and other multimedia files on the web.
+-An application that allows real-time chatting among remote users.
+-Uses encryption to secure the exchange of text, graphic images, sound, and video on the web.
+Q|89||A user is attempting to access http://www.cisco.com/ without success. Which two configuration values must be set on the host to allow this access? (Choose two.)
++DNS server
++default gateway
+-source port number
+-HTTP server
+-source MAC address
+Q|90||Which two statements accurately describe an advantage or a disadvantage when deploying NAT for IPv4 in a network? (Choose two.)
++NAT introduces problems for some applications that require end-to-end connectivity.
++NAT provides a solution to slow down the IPv4 address depletion.
+-NAT adds authentication capability to IPv4.
+-NAT will impact negatively on switch performance.
+-NAT improves packet handling.
+-NAT causes routing tables to include more information.
+Q|91||What would be the interface ID of an IPv6 enabled interface with a MAC address of 1C-6F-65-C2-BD-F8 when the interface ID is generated by using the EUI-64 process?
++1E6F:65FF:FEC2:BDF8
+-0C6F:65FF:FEC2:BDF8
+-C16F:65FF:FEC2:BDF8
+-106F:65FF:FEC2:BDF8
+=Flip the 7th bit (1C becomes 1E) and insert FFFE in the middle.
+Q|92||PC1 issues an ARP request because it needs to send a packet to PC2. In this scenario, what will happen next?
+!Exhibit missing: PC1 and PC2 are on the same network, connected through switch SW1; router RT1 is also attached.
++PC2 will send an ARP reply with the PC2 MAC address.
+-SW1 will send an ARP reply with the SW1 Fa0/1 MAC address.
+-SW1 will send an ARP reply with the PC2 MAC address.
+-RT1 will send an ARP reply with the RT1 Fa0/0 MAC address.
+-RT1 will send an ARP reply with the PC2 MAC address.
+Q|93||What service is provided by BOOTP?
++Legacy application that enables a diskless workstation to discover its own IP address and find a BOOTP server on the network.
+-Uses encryption to secure the exchange of text, graphic images, sound, and video on the web.
+-Allows for data transfers between a client and a file server.
+-A basic set of rules for exchanging text, graphic images, sound, video, and other multimedia files on the web.
+Q|94||What characteristic describes adware?
++software that is installed on a user device and collects information about the user
+-a network device that filters access and traffic coming into a network
+-the use of stolen credentials to access private data
+-an attack that slows or crashes a device or network service
+Q|95||When a switch configuration includes a user-defined error threshold on a per-port basis, to which switching method will the switch revert when the error threshold is reached?
++store-and-forward
+-cut-through
+-fast-forward
+-fragment-free
+Q|96||Match a statement to the related network model.
+>no dedicated server is required::peer-to-peer network
+>client and server roles are set on a per request basis::peer-to-peer network
+>requires a specific user interface::peer-to-peer application
+>a background service is required::peer-to-peer application
+Q|97||What are two primary responsibilities of the Ethernet MAC sublayer? (Choose two.)
++accessing the media
++data encapsulation
+-error detection
+-frame delimiting
+-logical addressing
+=Delimiting and error detection are parts of data encapsulation.
+Q|98|S|What three facts can be determined from the viewable output of the show ip interface brief command? (Choose three.)
+!Exhibit missing: show ip interface brief output from a switch.
++The switch can be remotely managed.
++One device is attached to a physical interface.
++The default SVI has been configured.
+-Two physical interfaces have been configured.
+-Passwords have been configured on the switch.
+-Two devices are attached to the switch.
+Q|99||Match each type of frame field to its function.
+>This field helps to direct the frame toward its destination.::addressing
+>This field checks if the frame has been damaged during the transfer.::error detection
+>This field is used by the LLC to identify the Layer 3 protocol.::type
+>This field identifies the beginning of a frame.::frame start
+Q|100||What is the subnet ID associated with the IPv6 address 2001:DA48:FC5:A4:3D1B::1/64?
++2001:DA48:FC5:A4::/64
+-2001:DA48::/64
+-2001:DA48:FC5::A4:/64
+-2001::/64
+=The first four hextets are the /64 prefix.
+Q|101||Match the firewall function to the type of threat protection it provides to the network.
+>prevents access by port number::application filtering
+>prevents access based on IP or MAC address::packet filtering
+>prevents unsolicited incoming sessions::stateful packet inspection
+>prevents access to websites::URL filtering
+Q|102||Users are reporting longer delays in authentication and in accessing network resources during certain time periods of the week. What kind of information should network engineers check to find out if this situation is part of a normal network behavior?
++the network performance baseline
+-syslog records and messages
+-debug output and packet captures
+-network configuration files
+Q|103||How does the service password-encryption command enhance password security on Cisco routers and switches?
++It encrypts passwords that are stored in router or switch configuration files.
+-It requires encrypted passwords to be used when connecting remotely to a router or switch with Telnet.
+-It requires that a user type encrypted passwords to gain console access to a router or switch.
+-It encrypts passwords as they are sent across the network.
+Q|104||Which two statements are correct in a comparison of IPv4 and IPv6 packet headers? (Choose two.)
++The Source Address field name from IPv4 is kept in IPv6.
++The Time-to-Live field from IPv4 has been replaced by the Hop Limit field in IPv6.
+-The Version field from IPv4 is not kept in IPv6.
+-The Destination Address field is new in IPv6.
+-The Header Checksum field name from IPv4 is kept in IPv6.
+Q|105||A network administrator wants to have the same network mask for all networks at a particular small site. The site has the following networks and number of devices:\nIP phones – 22 addresses\nPCs – 20 addresses needed\nPrinters – 2 addresses needed\nScanners – 2 addresses needed\nThe network administrator has deemed that 192.168.10.0/24 is to be the network used at this site. Which single subnet mask would make the most efficient use of the available addresses to use for the four subnetworks?
++255.255.255.224
+-255.255.255.192
+-255.255.255.252
+-255.255.255.240
+-255.255.255.248
+-255.255.255.0
+=The largest network (22) needs 5 host bits.
+Q|106||What characteristic describes identity theft?
++the use of stolen credentials to access private data
+-software on a router that filters traffic based on IP addresses or applications
+-software that identifies fast-spreading threats
+-a tunneling protocol that provides remote users with secure access into the network of an organization
+Q|107||A network administrator is adding a new LAN to a branch office. The new LAN must support 200 connected devices. What is the smallest network mask that the network administrator can use for the new network?
++255.255.255.0
+-255.255.255.240
+-255.255.255.248
+-255.255.255.224
+=/24 gives 254 usable hosts.
+Q|108||What are three commonly followed standards for constructing and installing cabling? (Choose three.)
++cable lengths
++pinouts
++connector types
+-cost per meter (foot)
+-connector color
+-tensile strength of plastic insulator
+Q|109|S|What is wrong with the displayed termination?
+!Exhibit missing: photo of a badly terminated RJ-45 connector.
++The untwisted length of each wire is too long.
+-The woven copper braid should not have been removed.
+-The wrong type of connector is being used.
+-The wires are too thick for the connector that is used.
+Q|110||Match the characteristic to the category.
+>contained in the Layer 3 header::IP address
+>separated into a network portion and a unique identifier::IP address
+>32 or 128 bits::IP address
+>contained in the Layer 2 header::MAC address
+>separated into OUI and a unique identifier::MAC address
+>48 bits::MAC address
+Q|111||A client packet is received by a server. The packet has a destination port number of 143. What service is the client requesting?
++IMAP
+-FTP
+-SSH
+-Telnet
+Q|112||What are two characteristics shared by TCP and UDP? (Choose two.)
++port numbering
++use of checksum
+-default window size
+-connectionless communication
+-3-way handshake
+-ability to carry digitized voice
+Q|113|S|Which two network addresses can be assigned to the network containing 10 hosts? Your answers should waste the fewest addresses, not reuse addresses that are already assigned, and stay within the 10.18.10.0/24 range of addresses. (Choose two.)
+!Exhibit missing: it shows which ranges are already used.
++10.18.10.208/28
++10.18.10.224/28
+-10.18.10.200/28
+-10.18.10.240/27
+-10.18.10.200/27
+-10.18.10.224/27
+Q|114||A client packet is received by a server. The packet has a destination port number of 21. What service is the client requesting?
++FTP
+-LDAP
+-SLP
+-SNMP
+Q|115||What attribute of a NIC would place it at the data link layer of the OSI model?
++MAC address
+-attached Ethernet cable
+-IP address
+-RJ-45 port
+-TCP/IP protocol stack
+Q|116||A network administrator is adding a new LAN to a branch office. The new LAN must support 10 connected devices. What is the smallest network mask that the network administrator can use for the new network?
++255.255.255.240
+-255.255.255.192
+-255.255.255.248
+-255.255.255.224
+=/28 gives 14 usable hosts.
+Q|117||What technique is used with UTP cable to help protect against signal interference from crosstalk?
++twisting the wires together into pairs
+-wrapping a foil shield around the wire pairs
+-terminating the cable with special grounded connectors
+-encasing the cables within a flexible plastic sheath
+Q|118||The network administrator has assigned the LAN of LBMISS an address range of 192.168.10.0. This address range has been subnetted using a /29 prefix. In order to accommodate a new building, the technician has decided to use the fifth subnet for configuring the new network (subnet zero is the first subnet). By company policies, the router interface is always assigned the first usable host address and the workgroup server is given the last usable host address. Which configuration should be entered into the properties of the workgroup server to allow connectivity to the Internet?
++IP address: 192.168.10.38 subnet mask: 255.255.255.248, default gateway: 192.168.10.33
+-IP address: 192.168.10.65 subnet mask: 255.255.255.240, default gateway: 192.168.10.76
+-IP address: 192.168.10.38 subnet mask: 255.255.255.240, default gateway: 192.168.10.33
+-IP address: 192.168.10.41 subnet mask: 255.255.255.248, default gateway: 192.168.10.46
+-IP address: 192.168.10.254 subnet mask: 255.255.255.0, default gateway: 192.168.10.1
+=The fifth /29 is 192.168.10.32: hosts .33-.38.
+Q|119||The switches are in their default configuration. Host A needs to communicate with host D, but host A does not have the MAC address for its default gateway. Which network hosts will receive the ARP request sent by host A?
+!Exhibit missing: hosts A, B, C and router R1 are on one LAN; host D is on the other side of R1.
++only hosts B, C, and router R1
+-only host D
+-only router R1
+-only hosts A, B, and C
+-only hosts A, B, C, and D
+-only hosts B and C
+=The broadcast reaches the local network; routers do not forward it.
+Q|121|S|A network engineer has been given the network address of 192.168.99.0 and a subnet mask of 255.255.255.192 to subnet across the four networks shown. How many total host addresses are unused across all four subnets?
+!Exhibit missing: it shows the four networks (needing 30, 14, 2 and 2 addresses).
++200
+-88
+-72
+-224
+-158
+=4 x 62 = 248 usable, minus 48 used.
+Q|122||Which connector is used with twisted-pair cabling in an Ethernet LAN?
++RJ-45
+-LC connector
+-SC connector
+-BNC
+-RJ-11
+Q|123||A client packet is received by a server. The packet has a destination port number of 22. What service is the client requesting?
++SSH
+-SMB/CIFS
+-HTTPS
+-SLP
+Q|124||What characteristic describes an IPS?
++software that identifies fast-spreading threats
+-a tunneling protocol that provides remote users with secure access into the network of an organization
+-a network device that filters access and traffic coming into a network
+-software on a router that filters traffic based on IP addresses or applications
+Q|125||What service is provided by DHCP?
++Dynamically assigns IP addresses to end and intermediary devices.
+-An application that allows real-time chatting among remote users.
+-Allows remote access to network devices and servers.
+-Uses encryption to provide secure remote access to network devices and servers.
+Q|126||Match the header field with the appropriate layer of the OSI model.
+>802.2 header::Layer 2
+>FCS (frame check sequence)::Layer 2
+>destination MAC address::Layer 2
+>source IP address::Layer 3
+>TTL::Layer 3
+>destination port number::Layer 4
+>Acknowledgement number::Layer 4
+Q|128||Which wireless technology has low-power and low-data rate requirements making it popular in IoT environments?
++Zigbee
+-Bluetooth
+-WiMAX
+-Wi-Fi
+Q|129||What two ICMPv6 message types must be permitted through IPv6 access control lists to allow resolution of Layer 3 addresses to Layer 2 MAC addresses? (Choose two.)
++neighbor solicitations
++neighbor advertisements
+-echo requests
+-echo replies
+-router solicitations
+-router advertisements
+Q|130||A client is using SLAAC to obtain an IPv6 address for its interface. After an address has been generated and applied to the interface, what must the client do before it can begin to use this IPv6 address?
++It must send an ICMPv6 Neighbor Solicitation message to ensure that the address is not already in use on the network.
+-It must send a DHCPv6 INFORMATION-REQUEST message to request the address of the DNS server.
+-It must send a DHCPv6 REQUEST message to the DHCPv6 server to request permission to use this address.
+-It must send an ICMPv6 Router Solicitation message to determine what default gateway it should use.
+=This is Duplicate Address Detection (DAD).
+Q|131||Two pings were issued from a host on a local network. The first ping was issued to the IP address of the default gateway of the host and it failed. The second ping was issued to the IP address of a host outside the local network and it was successful. What is a possible cause for the failed ping?
++Security rules are applied to the default gateway device, preventing it from processing ping requests.
+-The default gateway is not operational.
+-The default gateway device is configured with the wrong IP address.
+-The TCP/IP stack on the default gateway is not working properly.
+Q|132||An organization is assigned an IPv6 address block of 2001:db8:0:ca00::/56. How many subnets can be created without using bits in the interface ID space?
++256
+-512
+-1024
+-4096
+=64 - 56 = 8 bits.
+Q|133||What subnet mask is needed if an IPv4 network has 40 devices that need IP addresses and address space is not to be wasted?
++255.255.255.192
+-255.255.255.0
+-255.255.255.240
+-255.255.255.128
+-255.255.255.224
+Q|134|S|If host A sends an IP packet to host B, what will the destination address be in the frame when it leaves host A?
+!Exhibit missing: host A's router interface has MAC BB:BB:BB:BB:BB:BB.
++BB:BB:BB:BB:BB:BB
+-DD:DD:DD:DD:DD:DD
+-172.168.10.99
+-CC:CC:CC:CC:CC:CC
+-172.168.10.65
+-AA:AA:AA:AA:AA:AA
+Q|135||What is a benefit of using cloud computing in networking?
++Network capabilities are extended without requiring investment in new infrastructure, personnel, or software.
+-Technology is integrated into every-day appliances allowing them to interconnect with other devices, making them more ‘smart’ or automated.
+-End users have the freedom to use personal tools to access information and communicate across a business network.
+-Home networking uses existing electrical wiring to connect devices to the network wherever there is an electrical outlet, saving the cost of installing data cables.
+Q|136||Which two statements are correct about MAC and IP addresses during data transmission if NAT is not involved? (Choose two.)
++Destination IP addresses in a packet header remain constant along the entire path to a target host.
++Destination and source MAC addresses have local significance and change every time a frame goes from one LAN to another.
+-Destination MAC addresses will never change in a frame that goes across seven routers.
+-Every time a frame is encapsulated with a new destination MAC address, a new destination IP address is needed.
+-A packet that has crossed four routers has changed the destination IP address four times.
+Q|137||What is one main characteristic of the data link layer?
++It shields the upper layer protocol from being aware of the physical medium to be used in the communication.
+-It generates the electrical or optical signals that represent the 1 and 0 on the media.
+-It converts a stream of data bits into a predefined code.
+-It accepts Layer 3 packets and decides the path by which to forward the packet to a remote network.
+Q|138||What are three characteristics of the CSMA/CD process? (Choose three.)
++A device listens and waits until the media is not busy before transmitting.
++After detecting a collision, hosts can attempt to resume transmission after a random time delay has expired.
++All of the devices on a segment see data that passes on the network medium.
+-The device with the electronic token is the only one that can transmit after a collision.
+-A jam signal indicates that the collision has cleared and the media is not busy.
+-Devices can be configured with a higher transmission priority.
+Q|139||Which information does the show startup-config command display?
++the contents of the saved configuration file in the NVRAM
+-the IOS image copied into RAM
+-the bootstrap program in the ROM
+-the contents of the current running configuration file in the RAM
+Q|140||Which two commands can be used on a Windows host to display the routing table? (Choose two.)
++route print
++netstat -r
+-netstat -s
+-show ip route
+-tracert
+Q|141||What are two functions that are provided by the network layer? (Choose two.)
++directing data packets to destination hosts on other networks
++providing end devices with a unique network identifier
+-placing data on the network medium
+-carrying data between processes that are running on source and destination hosts
+-providing dedicated end-to-end connections
+Q|142||Which two statements describe features of an IPv4 routing table on a router? (Choose two.)
++It stores information about routes derived from the active router interfaces.
++If a default static route is configured in the router, an entry will be included in the routing table with source code S.
+-Directly connected interfaces will have two route source codes in the routing table: C and S.
+-If there are two or more possible routes to the same destination, the route associated with the higher metric value is included in the routing table.
+-The netstat -r command can be used to display the routing table of a router.
+-The routing table lists the MAC addresses of each active interface.
+Q|143||What characteristic describes a VPN?
++a tunneling protocol that provides remote users with secure access into the network of an organization
+-software on a router that filters traffic based on IP addresses or applications
+-software that identifies fast-spreading threats
+-a network device that filters access and traffic coming into a network
+Q|144||Why would a Layer 2 switch need an IP address?
++to enable the switch to be managed remotely
+-to enable the switch to send broadcast frames to attached PCs
+-to enable the switch to function as a default gateway
+-to enable the switch to receive frames from attached PCs
+Q|145||Match each description to its corresponding term.
+>the process of placing one message format inside another::message encapsulation
+>the process of breaking up a long message into individual pieces before being sent over the network::message sizing
+>the process of converting information from one format into another acceptable for transmission::message encoding
+~message format
+Q|146||A user sends an HTTP request to a web server on a remote network. During encapsulation for this request, what information is added to the address field of a frame to indicate the destination?
++the MAC address of the default gateway
+-the network domain of the destination host
+-the IP address of the default gateway
+-the MAC address of the destination host
+Q|147||What is an advantage to using a protocol that is defined by an open standard?
++It encourages competition and promotes choices.
+-A company can monopolize the market.
+-The protocol can only be run on equipment from a specific vendor.
+-An open standard protocol is not controlled or regulated by standards organizations.
+Q|148||Data is being sent from a source PC to a destination server. Which three statements correctly describe the function of TCP or UDP in this situation? (Choose three.)
++The source port field identifies the running application or service that will handle data returning to the PC.
++UDP segments are encapsulated within IP packets for transport across the network.
++The UDP destination port number identifies the application or service on the server which will handle the data.
+-The TCP process running on the PC randomly selects the destination port when establishing a session with the server.
+-TCP is the preferred protocol when a function requires lower network overhead.
+-The TCP source port number identifies the sending host on the network.
+Q|149||Match each description with the corresponding TCP mechanism.
+>number of bytes a destination device can accept and process at one time::window size
+>used to identify missing segments of data::sequence numbers
+>method of managing segments of data loss::retransmission
+>received by a sender before transmitting more segments in a session::acknowledgment
+Q|150|S|A company uses the address block of 128.107.0.0/16 for its network. What subnet mask would provide the maximum number of equal size subnets while providing enough host addresses for each subnet in the exhibit?
+!Exhibit missing: the largest subnet has 100 hosts.
++255.255.255.128
+-255.255.255.192
+-255.255.255.0
+-255.255.255.240
+-255.255.255.224
+Q|151||A network administrator wants to have the same subnet mask for three subnetworks at a small site. The site has the following networks and numbers of devices:\nSubnetwork A: IP phones – 10 addresses\nSubnetwork B: PCs – 8 addresses\nSubnetwork C: Printers – 2 addresses\nWhat single subnet mask would be appropriate to use for the three subnetworks?
++255.255.255.240
+-255.255.255.0
+-255.255.255.248
+-255.255.255.252
+Q|152||Match each item to the type of topology diagram on which it is typically identified.
+>location of a desktop PC in a classroom::physical topology diagram
+>path of cables that connect rooms to wiring closets::physical topology diagram
+>IP address of a server::logical topology diagram
+Q|153||What two pieces of information are displayed in the output of the show ip interface brief command? (Choose two.)
++IP addresses
++Layer 1 statuses
+-interface descriptions
+-MAC addresses
+-next-hop addresses
+-speed and duplex settings
+Q|154||A user is complaining that an external web page is taking longer than normal to load. The web page does eventually load on the user machine. Which tool should the technician use with administrator privileges in order to locate where the issue is in the network?
++tracert
+-ping
+-nslookup
+-ipconfig /displaydns
+Q|155||Which value, that is contained in an IPv4 header field, is decremented by each router that receives a packet?
++Time-to-Live
+-Header Length
+-Differentiated Services
+-Fragment Offset
+Q|156||A network technician is researching the use of fiber optic cabling in a new technology center. Which two issues should be considered before implementing fiber optic media? (Choose two.)
++Fiber optic cabling requires different termination and splicing expertise from what copper cabling requires.
++Fiber optic provides higher data capacity but is more expensive than copper cabling.
+-Fiber optic cabling requires specific grounding to be immune to EMI.
+-Fiber optic cabling is susceptible to loss of signal due to RFI.
+-Fiber optic cable is able to withstand rough handling.
+Q|157||Match each description with an appropriate IP address.
+>an experimental address::240.2.6.255
+>a link-local address::169.254.1.5
+>a public address::198.133.219.2
+>a loopback address::127.0.0.1
+Q|158||A user is executing a tracert to a remote device. At what point would a router, which is in the path to the destination device, stop forwarding the packet?
++when the value in the TTL field reaches zero
+-when the router receives an ICMP Time Exceeded message
+-when the RTT value reaches zero
+-when the host responds with an ICMP Echo Reply message
+-when the values of both the Echo Request and Echo Reply messages reach zero
+Q|159||Users report that the network access is slow. After questioning the employees, the network administrator learned that one employee downloaded a third-party scanning program for the printer. What type of malware might be introduced that causes slow performance of the network?
++worm
+-virus
+-phishing
+-spam
+</script>
+<script>
+const EXAM_N=60, MINUTES=75, PASS=70;
+const Q=[];
+for(const line of document.getElementById('bank').textContent.split('\n')){
+  if(!line)continue;
+  if(line.startsWith('Q|')){const [,n,f,...t]=line.split('|');Q.push({n:+n,studyOnly:f==='S',text:t.join('|').replace(/\\n/g,'\n'),opts:[],pairs:[],extra:[]});continue}
+  const q=Q[Q.length-1], c=line[0], v=line.slice(1);
+  if(c==='+'||c==='-')q.opts.push({t:v,ok:c==='+'});
+  else if(c==='>')q.pairs.push(v.split('::'));
+  else if(c==='~')q.extra.push(v);
+  else if(c==='!')q.note=v;
+  else if(c==='=')q.exp=v;
+}
+const byN=Object.fromEntries(Q.map(q=>[q.n,q]));
+const $=document.getElementById('app'), timer=document.getElementById('timer');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ccna1.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ccna1.'+k,JSON.stringify(v))}catch{}}};
+let S=null, tick=null, study={i:0,search:'',hide:false,list:null};
+
+function makeItem(n){const q=byN[n];
+  return {n,order:q.pairs.length?shuffle(q.pairs.map((_,i)=>i)):shuffle(q.opts.map((_,i)=>i)),
+    choices:shuffle([...new Set([...q.pairs.map(p=>p[1]),...q.extra])]),ans:q.pairs.length?{}:[],flag:false}}
+const answered=it=>byN[it.n].pairs.length?Object.values(it.ans).filter(Boolean).length===byN[it.n].pairs.length:it.ans.length===byN[it.n].opts.filter(o=>o.ok).length;
+const correct=it=>{const q=byN[it.n];return q.pairs.length?q.pairs.every((p,i)=>it.ans[i]===p[1]):q.opts.every((o,i)=>o.ok===it.ans.includes(i))};
+
+/* mode: 'take' (answering), 'review' (graded), 'show' (answers revealed) */
+function qHTML(it,mode,label){const q=byN[it.n];
+  let h=`<div class="num">${label}</div><div class="qt">${esc(q.text)}</div>`;
+  if(q.note)h+=`<div class="note">${esc(q.note)}</div>`;
+  if(q.pairs.length){
+    for(const i of it.order){const [item,right]=q.pairs[i], v=it.ans[i]||'';
+      if(mode==='show'){h+=`<div class="m good"><span>${esc(item)}</span><b>${esc(right)}</b></div>`;continue}
+      const cls=mode==='review'?(v===right?'good':'bad'):'';
+      h+=`<div class="m ${cls}"><span>${esc(item)}</span><select data-m="${i}" ${mode!=='take'?'disabled':''}><option value="">– choose –</option>${it.choices.map(c=>`<option ${c===v?'selected':''}>${esc(c)}</option>`).join('')}</select>${mode==='review'&&v!==right?`<div>Correct: <b>${esc(right)}</b></div>`:''}</div>`}
+  }else{
+    const multi=q.opts.filter(o=>o.ok).length>1;
+    for(const i of it.order){const o=q.opts[i], sel=it.ans.includes(i);let cls='',tag='';
+      if(mode!=='take'){if(o.ok){cls='good';tag=mode==='review'&&sel?'✓ your answer':'✓ correct'}else if(sel){cls='bad';tag='✗ your answer'}}
+      h+=`<label class="opt ${cls}"><input type="${multi?'checkbox':'radio'}" name="q${q.n}" data-o="${i}" ${sel||(mode==='show'&&o.ok)?'checked':''} ${mode!=='take'?'disabled':''}><span>${esc(o.t)}</span>${tag?`<span class="tag">${tag}</span>`:''}</label>`}
+  }
+  if(mode==='review'&&!correct(it)){
+    const li=a=>a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p>(no answer)</p>';
+    const right=q.pairs.length?q.pairs.map(p=>p[0]+' → '+p[1]):q.opts.filter(o=>o.ok).map(o=>o.t);
+    const mine=q.pairs.length?q.pairs.map((p,i)=>it.ans[i]&&p[0]+' → '+it.ans[i]).filter(Boolean):it.ans.map(i=>q.opts[i].t);
+    h+=`<div class="ab yours"><b>Your answer</b>${li(mine)}</div><div class="ab right"><b>Correct answer</b>${li(right)}</div>`}
+  if(mode!=='take'&&q.exp)h+=`<div class="exp">${esc(q.exp)}</div>`;
+  return h}
+
+function home(){stop();const saved=store.get('exam',null), wrong=store.get('wrong',[]);
+  const pool=Q.filter(q=>!q.studyOnly).length;
+  $.innerHTML=`<div class="hero-grid">
+    <div class="card">
+      <div class="stats-pill">${EXAM_N} questions · ${MINUTES} min · ${PASS}% pass</div>
+      <h1>Exam mode</h1>
+      <p>Simulates the real exam with random questions from a pool of ${pool}. Answers are revealed after submission.</p>
+      <div class="row"><button class="pri" id="start">Start new exam</button>${saved?'<button id="resume">Resume exam</button>':''}</div>
+    </div>
+    <div class="card">
+      <div class="stats-pill">${Q.length} total questions</div>
+      <h1>Study mode</h1>
+      <p>Browse all questions with explanations, search by keyword, or hide answers to test yourself.</p>
+      <div class="row">
+        <button class="pri" id="study">Browse all</button>
+        ${wrong.length?`<button id="mist">Mistakes (${wrong.length})</button><button class="danger" id="clear">Reset mistakes</button>`:''}
+      </div>
+    </div>
+  </div>`;
+  on('start',()=>{const ids=shuffle(Q.filter(q=>!q.studyOnly).map(q=>q.n)).slice(0,EXAM_N);S={items:ids.map(makeItem),i:0,end:Date.now()+MINUTES*60000};run()});
+  on('resume',()=>{S=saved;run()});
+  on('study',()=>{study={i:0,search:'',hide:false,list:null};browse()});
+  on('mist',()=>{study={i:0,search:'',hide:true,list:wrong};browse()});
+  on('clear',()=>{const b=document.getElementById('clear');if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Click again to reset';return}store.set('wrong',[]);home()});
+}
+function on(id,f){const e=document.getElementById(id);if(e)e.onclick=f}
+function stop(){clearInterval(tick);timer.textContent=''}
+function run(){stop();const t=()=>{const s=Math.max(0,Math.round((S.end-Date.now())/1000));timer.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;timer.className=s<600?'low':'';if(!s)finish()};tick=setInterval(t,500);exam();if(S)t()}
+function exam(){store.set('exam',S);const it=S.items[S.i];
+  $.innerHTML=`<div class="grid">${S.items.map((x,i)=>`<button data-go="${i}" class="${answered(x)?'done':''} ${x.flag?'flag':''} ${i===S.i?'cur':''}">${i+1}</button>`).join('')}</div>
+  <div class="card" id="qc">${qHTML(it,'take',`Question ${S.i+1} of ${S.items.length}`)}</div>
+  <div class="row sp">
+    <div class="row">
+      <button id="prev" ${S.i?'':'disabled'}>← Previous</button>
+      <button id="next" class="pri" ${S.i<S.items.length-1?'':'disabled'}>Next →</button>
+      <button id="flag">${it.flag?'★ Flagged':'☆ Flag'}</button>
+    </div>
+    <div class="row">
+      <button id="quit">Save &amp; exit</button>
+      <button id="sub">Submit exam</button>
+    </div>
+  </div>`;
+  $.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{S.i=+b.dataset.go;exam()});
+  const mark=()=>{store.set('exam',S);$.querySelector(`[data-go="${S.i}"]`).classList.toggle('done',answered(it))};
+  $.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{const i=+c.dataset.o, need=byN[it.n].opts.filter(o=>o.ok).length;
+    if(c.type==='radio')it.ans=[i];else if(!c.checked)it.ans=it.ans.filter(x=>x!==i);else if(it.ans.length<need)it.ans.push(i);else c.checked=false;mark()});
+  $.querySelectorAll('[data-m]').forEach(s=>s.onchange=()=>{it.ans[s.dataset.m]=s.value;mark()});
+  on('prev',()=>{S.i--;exam();scrollTo(0,0)});on('next',()=>{S.i++;exam();scrollTo(0,0)});
+  on('flag',()=>{it.flag=!it.flag;exam()});on('quit',home);
+  on('sub',()=>{const btn=document.getElementById('sub');if(btn.dataset.sure)return finish();
+    const left=S.items.filter(x=>!answered(x)).length;btn.dataset.sure=1;btn.classList.add('pri');
+    btn.textContent=left?`${left} unanswered – click again to submit`:'Click again to confirm'});
+}
+function finish(){const items=S.items;S=null;stop();store.set('exam',null);
+  const good=items.filter(correct).length, pct=Math.round(good/items.length*100);
+  const w=new Set(store.get('wrong',[]));items.forEach(it=>correct(it)?w.delete(it.n):w.add(it.n));store.set('wrong',[...w]);
+  result(items,good,pct,good<items.length)}
+function result(items,good,pct,onlyWrong){
+  $.innerHTML=`<div class="card">
+    <div class="big ${pct>=PASS?'pass':'fail'}">${pct}% – ${pct>=PASS?'PASSED':'NOT PASSED'}</div>
+    <p>${good} of ${items.length} correct (${PASS}% required to pass). Partial credit is not awarded.</p>
+    <div class="row"><button class="pri" id="home">Back to start</button><button id="f">${onlyWrong?'Show all questions':'Show only wrong answers'}</button></div>
+  </div>`+
+  items.map((it,i)=>onlyWrong&&correct(it)?'':`<div class="card">${qHTML(it,'review',`Question ${i+1} – <b class="${correct(it)?'pass':'fail'}">${correct(it)?'Correct':'Wrong'}</b>`)}</div>`).join('');
+  on('home',home);on('f',()=>result(items,good,pct,!onlyWrong));scrollTo(0,0)}
+
+function browse(){stop();const PER=10;
+  $.innerHTML=`<div class="card"><div class="row sp">
+    <button id="home">← Back to start</button>
+    <div class="row">
+      <input type="text" id="s" placeholder="Search keyword or #..." value="${esc(study.search)}">
+      <label class="chk-label"><input type="checkbox" id="h" ${study.hide?'checked':''}> Hide answers</label>
+    </div>
+  </div></div><div id="list"></div>`;
+  const draw=()=>{const k=study.search.trim().toLowerCase();
+    const all=Q.filter(q=>(!study.list||study.list.includes(q.n))&&(!k||(/^\d+$/.test(k)?q.n===+k:[q.text,...q.opts.map(o=>o.t),...q.pairs.flat()].join(' ').toLowerCase().includes(k))));
+    const pages=Math.max(1,Math.ceil(all.length/PER));study.i=Math.min(study.i,pages-1);
+    const items=all.slice(study.i*PER,(study.i+1)*PER).map(q=>makeItem(q.n));
+    const nav=`<div class="row sp" style="margin-bottom:14px"><button data-p="-1" ${study.i?'':'disabled'}>← Previous</button><span style="color:var(--muted);font-size:14px;font-weight:500">Page ${study.i+1} of ${pages} · ${all.length} questions</span><button data-p="1" ${study.i<pages-1?'':'disabled'}>Next →</button></div>`;
+    const L=document.getElementById('list');
+    L.innerHTML=nav+items.map((it,j)=>`<div class="card" data-c="${j}"></div>`).join('')+nav;
+    items.forEach((it,j)=>{const card=L.querySelector(`[data-c="${j}"]`);
+      const paint=mode=>{card.innerHTML=qHTML(it,mode,`Question ${it.n}`)+(mode==='take'?'<div style="margin-top:12px"><button class="pri" data-c>Check answer</button></div>':'');
+        if(mode!=='take')return;
+        card.querySelectorAll('[data-o]').forEach(c=>c.onchange=()=>{it.ans=[...card.querySelectorAll('[data-o]:checked')].map(x=>+x.dataset.o)});
+        card.querySelectorAll('[data-m]').forEach(s=>s.onchange=()=>{it.ans[s.dataset.m]=s.value});
+        card.querySelector('button[data-c]').onclick=()=>paint('review')};
+      paint(study.hide?'take':'show')});
+    L.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{study.i+=+b.dataset.p;draw();scrollTo(0,0)})};
+  on('home',home);
+  document.getElementById('s').oninput=e=>{study.search=e.target.value;study.i=0;draw()};
+  document.getElementById('h').onchange=e=>{study.hide=e.target.checked;draw()};
+  draw()}
+
+document.addEventListener('keydown', e => {
+  if (!S || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowLeft' && S.i > 0) { S.i--; exam(); }
+  else if (e.key === 'ArrowRight' && S.i < S.items.length - 1) { S.i++; exam(); }
+  else if (/^[1-9]$/.test(e.key)) {
+    const opts = $.querySelectorAll('[data-o]');
+    const idx = +e.key - 1;
+    if (opts[idx]) opts[idx].click();
+  }
+});
+
+home();
+</script>
+</body>
+</html>
